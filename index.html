@@ -1,93 +1,185 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Para ti ❤️</title>
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-      font-family: 'Segoe UI', sans-serif;
-      overflow: hidden;
-    }
+<meta charset="UTF-8">
+<title>Para mi amor 💖</title>
 
-    h1 {
-      font-size: 60px;
-      color: white;
-      text-shadow: 0 0 20px rgba(255,255,255,0.8);
-      animation: fadeIn 2s ease-in-out;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&display=swap" rel="stylesheet">
 
-    p {
-      text-align: center;
-      color: white;
-      font-size: 20px;
-      margin-top: 10px;
-      animation: fadeIn 3s ease-in-out;
-    }
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 2s;
+}
 
-    .container {
-      text-align: center;
-    }
+/* BOTÓN */
+#startBtn {
+  font-family: 'Parisienne', cursive;
+  font-size: 40px;
+  color: #ff4d6d;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid #ff4d6d;
+  padding: 25px 50px;
+  border-radius: 50px;
+  cursor: pointer;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(255, 77, 109, 0.4);
+  animation: glowBtn 2s infinite alternate;
+  transition: transform 0.3s;
+}
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+#startBtn:hover {
+  transform: scale(1.1);
+}
 
-    .heart {
-      position: absolute;
-      color: rgba(255,255,255,0.7);
-      font-size: 20px;
-      animation: floatUp 5s linear infinite;
-    }
+/* CONTENIDO */
+.container {
+  display: none;
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  max-width: 800px;
+  padding: 20px;
+}
 
-    @keyframes floatUp {
-      from {
-        transform: translateY(100vh);
-        opacity: 1;
-      }
-      to {
-        transform: translateY(-10vh);
-        opacity: 0;
-      }
-    }
-  </style>
+/* TÍTULO */
+h1 {
+  font-size: 70px;
+  color: #ff4d6d;
+  animation: glow 2s infinite alternate;
+}
+
+/* MENSAJE */
+.message {
+  margin-top: 20px;
+  font-size: 28px;
+  color: #ff4d6d;
+  line-height: 1.5;
+}
+
+/* EFECTOS */
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff4d6d; }
+  to { text-shadow: 0 0 40px #ff1e4d; }
+}
+
+/* CORAZÓN DETRÁS */
+.big-heart {
+  position: absolute;
+  font-size: 220px;
+  color: rgba(255, 77, 109, 0.12);
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.2); }
+}
+
+/* MENSAJES FLOTANTES */
+.sparkle-text {
+  position: absolute;
+  font-family: 'Great Vibes', cursive;
+  color: #ff4d6d;
+  font-size: 22px;
+  opacity: 0;
+  animation: sparkle 2s forwards;
+}
+
+@keyframes sparkle {
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; }
+}
+
+/* CLICK CORAZONES */
+.click-heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 25px;
+  animation: explode 1s forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translateY(-100px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* FIRMA */
+.signature {
+  position: fixed;
+  bottom: 15px;
+  right: 20px;
+  font-family: 'Great Vibes', cursive;
+  color: #ff4d6d;
+  font-size: 20px;
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-  <h1>Happy Birthday ❤️</h1>
-  <p>Para la persona más especial de mi vida 💕</p>
+<div id="startBtn">
+  Regalo para mi princesita Nikol 💖
 </div>
 
+<div class="container" id="content">
+  <div class="big-heart">❤</div>
+  <h1>Happy Birthday my love</h1>
+
+  <div class="message">
+    Te amo muucho mi reina hermosa, quiero que este dia sea muy especial y bonito para ti,<br>
+    Eres una chica muy maravillosa, muy bella, linda, guapa,<br>
+    te deseo lo mejor mi amor te amo demasiado mi xodó 💖
+  </div>
+</div>
+
+<div class="signature">ATTE: Rodrigo RM</div>
+
 <script>
-  function createHeart() {
-    const heart = document.createElement("div");
-    heart.classList.add("heart");
-    heart.innerHTML = "❤️";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
-    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
 
-    document.body.appendChild(heart);
+// BOTÓN
+const btn = document.getElementById("startBtn");
+const content = document.getElementById("content");
 
-    setTimeout(() => {
-      heart.remove();
-    }, 5000);
+btn.onclick = () => {
+  document.body.style.background = "#ffd6e0";
+  btn.style.display = "none";
+  content.style.display = "block";
+};
+
+// MENSAJES
+const messages = ["Te amo 💖","Mi princesita 💕","Eres mi todo 💘"];
+
+function createText() {
+  const t = document.createElement("div");
+  t.classList.add("sparkle-text");
+  t.innerHTML = messages[Math.floor(Math.random()*messages.length)];
+  t.style.left = Math.random()*100 + "vw";
+  t.style.top = Math.random()*100 + "vh";
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2000);
+}
+setInterval(createText,500);
+
+// CLICK CORAZONES
+document.addEventListener("click", (e)=>{
+  for(let i=0;i<6;i++){
+    const h = document.createElement("div");
+    h.classList.add("click-heart");
+    h.innerHTML = "💗";
+    h.style.left = e.clientX + "px";
+    h.style.top = e.clientY + "px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1000);
   }
-
-  setInterval(createHeart, 300);
+});
 </script>
 
 </body>
